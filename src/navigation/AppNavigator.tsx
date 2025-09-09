@@ -13,7 +13,11 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { useTheme } from "@shopify/restyle";
 import { Theme } from "../utils/theme";
 import Ionicons from "react-native-vector-icons/Ionicons";
+import { ComponentType } from "react";
+
+const IconComponent = Ionicons as ComponentType<any>;
 import HomeScreen from "../screens/HomeScreen";
+import DealDetailScreen from "../screens/DealDetailScreen";
 
 function PlaceholderScreen({ title, icon }: { title: string; icon: string }) {
   const theme = useTheme<Theme>();
@@ -72,7 +76,7 @@ const MainTabsScreen = () => {
           activeOpacity={0.7}
           onPress={() => setActiveTab("Home")}
         >
-          <Ionicons
+          <IconComponent
             name="home"
             size={24}
             color={activeTab === "Home" ? "#FF6B35" : "#999"}
@@ -92,7 +96,7 @@ const MainTabsScreen = () => {
           activeOpacity={0.7}
           onPress={() => setActiveTab("Wallet")}
         >
-          <Ionicons
+          <IconComponent
             name="wallet-outline"
             size={24}
             color={activeTab === "Wallet" ? "#FF6B35" : "#999"}
@@ -112,7 +116,7 @@ const MainTabsScreen = () => {
           activeOpacity={0.7}
           onPress={() => setActiveTab("MyStuff")}
         >
-          <Ionicons
+          <IconComponent
             name="bookmark-outline"
             size={24}
             color={activeTab === "MyStuff" ? "#FF6B35" : "#999"}
@@ -132,7 +136,7 @@ const MainTabsScreen = () => {
           activeOpacity={0.7}
           onPress={() => setActiveTab("Chat")}
         >
-          <Ionicons
+          <IconComponent
             name="chatbubble-outline"
             size={24}
             color={activeTab === "Chat" ? "#FF6B35" : "#999"}
@@ -152,7 +156,7 @@ const MainTabsScreen = () => {
           activeOpacity={0.7}
           onPress={() => setActiveTab("Community")}
         >
-          <Ionicons
+          <IconComponent
             name="people-outline"
             size={24}
             color={activeTab === "Community" ? "#FF6B35" : "#999"}
@@ -188,6 +192,12 @@ export const AppNavigator = () => {
           component={MainTabsScreen}
           options={{ headerShown: false }}
         />
+        <Stack.Screen
+          name="DealDetail"
+          // @ts-expect-error: DealDetailScreen expects navigation and route props, which are provided by React Navigation at runtime
+          component={DealDetailScreen}
+          options={{ headerShown: false }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -211,7 +221,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 10,
-    paddingBottom: Platform.OS === "ios" ? 20 : 10,
+    paddingBottom: Platform.OS === "ios" ? 20 : 50,
   },
   bottomNavItem: {
     flex: 1,

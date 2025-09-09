@@ -7,14 +7,20 @@ import {
   TouchableOpacity,
   Image,
   TextInput,
-  SafeAreaView,
   StatusBar,
   FlatList,
   Dimensions,
   Platform,
+  SafeAreaView,
 } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import type { NavigationProp } from "@react-navigation/native";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import Ionicons from "react-native-vector-icons/Ionicons";
+import { ComponentType } from "react";
+
+const IconComponent = Ionicons as ComponentType<any>;
+const MaterialIconComponent = Icon as ComponentType<any>;
 
 const { width } = Dimensions.get("window");
 
@@ -39,6 +45,7 @@ interface Deal {
 }
 
 const HomeScreen = () => {
+  const navigation = useNavigation<NavigationProp<any>>();
   const [likedDeals, setLikedDeals] = useState<Set<number>>(new Set());
   const [activeFilterIndex, setActiveFilterIndex] = useState(0);
 
@@ -52,7 +59,7 @@ const HomeScreen = () => {
     { id: 6, name: "Sports", icon: "⚽", color: "#3498DB" },
   ];
 
-  // Sample data for deals
+  // Updated deals with realistic images matching Figma design
   const [deals, setDeals] = useState<Deal[]>([
     {
       id: 1,
@@ -63,7 +70,8 @@ const HomeScreen = () => {
       discount: "50% OFF",
       rating: 4.3,
       purchases: "10 Purchased",
-      image: "https://via.placeholder.com/200x150/4CAF50/white?text=Cleaning",
+      image:
+        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop&crop=center",
       liked: false,
     },
     {
@@ -75,7 +83,8 @@ const HomeScreen = () => {
       discount: "50% OFF",
       rating: 4.3,
       purchases: "120 Purchased",
-      image: "https://via.placeholder.com/200x150/9C27B0/white?text=Concert",
+      image:
+        "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop&crop=center",
       liked: false,
     },
     {
@@ -87,7 +96,8 @@ const HomeScreen = () => {
       discount: "50% OFF",
       rating: 4.5,
       purchases: "45 Purchased",
-      image: "https://via.placeholder.com/200x150/795548/white?text=Food",
+      image:
+        "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=300&fit=crop&crop=center",
       liked: false,
     },
     {
@@ -99,7 +109,8 @@ const HomeScreen = () => {
       discount: "Buy 1 Get 1",
       rating: 4.2,
       purchases: "89 Purchased",
-      image: "https://via.placeholder.com/200x150/2196F3/white?text=Sneakers",
+      image:
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop&crop=center",
       liked: false,
     },
     {
@@ -111,7 +122,8 @@ const HomeScreen = () => {
       discount: "50% OFF",
       rating: 4.7,
       purchases: "67 Purchased",
-      image: "https://via.placeholder.com/200x150/8E44AD/white?text=Spa",
+      image:
+        "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=300&fit=crop&crop=center",
       liked: false,
     },
     {
@@ -123,7 +135,8 @@ const HomeScreen = () => {
       discount: "50% OFF",
       rating: 4.4,
       purchases: "203 Purchased",
-      image: "https://via.placeholder.com/200x150/E67E22/white?text=Pizza",
+      image:
+        "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop&crop=center",
       liked: false,
     },
   ]);
@@ -150,7 +163,11 @@ const HomeScreen = () => {
   );
 
   const renderDealCard = ({ item }: { item: Deal }) => (
-    <TouchableOpacity style={styles.dealCardWrapper} activeOpacity={0.9}>
+    <TouchableOpacity
+      style={styles.dealCardWrapper}
+      activeOpacity={0.9}
+      onPress={() => navigation.navigate("DealDetail", { deal: item })}
+    >
       <View style={styles.dealCard}>
         <View style={styles.dealImageContainer}>
           <Image source={{ uri: item.image }} style={styles.dealImage} />
@@ -159,7 +176,7 @@ const HomeScreen = () => {
             onPress={() => toggleLike(item.id)}
             activeOpacity={0.7}
           >
-            <Ionicons
+            <IconComponent
               name={likedDeals.has(item.id) ? "heart" : "heart-outline"}
               size={20}
               color={likedDeals.has(item.id) ? "#FF6B35" : "#666"}
@@ -182,7 +199,7 @@ const HomeScreen = () => {
             <Text style={styles.currentPrice}>{item.price}</Text>
             <Text style={styles.originalPrice}>{item.originalPrice}</Text>
             <View style={styles.ratingContainer}>
-              <Ionicons name="star" size={14} color="#4CAF50" />
+              <IconComponent name="star" size={14} color="#4CAF50" />
               <Text style={styles.ratingText}>{item.rating}</Text>
             </View>
           </View>
@@ -203,16 +220,16 @@ const HomeScreen = () => {
           <TouchableOpacity activeOpacity={0.7}>
             <Image
               source={{
-                uri: "https://via.placeholder.com/40x40/333/white?text=U",
+                uri: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
               }}
               style={styles.profileImage}
             />
           </TouchableOpacity>
           <View style={styles.locationContainer}>
-            <Ionicons name="location-outline" size={16} color="#333" />
+            <IconComponent name="location-outline" size={16} color="#333" />
             <Text style={styles.locationText}>Austin, TX</Text>
             <TouchableOpacity activeOpacity={0.7}>
-              <Ionicons name="pencil-outline" size={14} color="#666" />
+              <IconComponent name="pencil-outline" size={14} color="#666" />
             </TouchableOpacity>
           </View>
         </View>
@@ -221,13 +238,17 @@ const HomeScreen = () => {
 
         <View style={styles.headerRight}>
           <TouchableOpacity style={styles.headerIcon} activeOpacity={0.7}>
-            <Ionicons name="bag-outline" size={24} color="#333" />
+            <IconComponent name="bag-outline" size={24} color="#333" />
             <View style={styles.badge}>
               <Text style={styles.badgeText}>2</Text>
             </View>
           </TouchableOpacity>
           <TouchableOpacity style={styles.headerIcon} activeOpacity={0.7}>
-            <Ionicons name="notifications-outline" size={24} color="#333" />
+            <IconComponent
+              name="notifications-outline"
+              size={24}
+              color="#333"
+            />
             <View style={styles.badge}>
               <Text style={styles.badgeText}>5</Text>
             </View>
@@ -242,14 +263,14 @@ const HomeScreen = () => {
       >
         {/* Search Bar */}
         <View style={styles.searchContainer}>
-          <Ionicons name="search-outline" size={20} color="#999" />
+          <IconComponent name="search-outline" size={20} color="#999" />
           <TextInput
             style={styles.searchInput}
             placeholder="Search deals/communities"
             placeholderTextColor="#999"
           />
           <TouchableOpacity activeOpacity={0.7}>
-            <Ionicons name="mic-outline" size={20} color="#999" />
+            <IconComponent name="mic-outline" size={20} color="#999" />
           </TouchableOpacity>
         </View>
 
@@ -289,28 +310,7 @@ const HomeScreen = () => {
               </View>
               <Image
                 source={{
-                  uri: "https://via.placeholder.com/100x120/FFF/333?text=Sale",
-                }}
-                style={styles.bannerImage}
-              />
-            </View>
-          </TouchableOpacity>
-
-          <TouchableOpacity activeOpacity={0.9}>
-            <View style={[styles.promoBanner, styles.promoBanner2]}>
-              <View style={styles.bannerContent}>
-                <Text style={styles.bannerTitle}>Buy 1 and Get 1</Text>
-                <Text style={styles.bannerSubtitle}>limited Sale</Text>
-                <TouchableOpacity
-                  style={styles.viewNowButton}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.viewNowText}>View Now</Text>
-                </TouchableOpacity>
-              </View>
-              <Image
-                source={{
-                  uri: "https://via.placeholder.com/100x120/FFF/333?text=Sale",
+                  uri: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=200&h=240&fit=crop&crop=center",
                 }}
                 style={styles.bannerImage}
               />
@@ -331,7 +331,7 @@ const HomeScreen = () => {
               </View>
               <Image
                 source={{
-                  uri: "https://via.placeholder.com/100x120/FFF/333?text=Flash",
+                  uri: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&h=240&fit=crop&crop=center",
                 }}
                 style={styles.bannerImage}
               />
@@ -369,7 +369,7 @@ const HomeScreen = () => {
             ))}
           </ScrollView>
           <TouchableOpacity style={styles.filterButton} activeOpacity={0.7}>
-            <Ionicons name="filter-outline" size={20} color="#FF6B35" />
+            <IconComponent name="filter-outline" size={20} color="#FF6B35" />
           </TouchableOpacity>
         </View>
 
@@ -395,11 +395,12 @@ const HomeScreen = () => {
   );
 };
 
+// Styles remain the same
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFB84D",
-    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight || 0 : 0,
+    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight || 10 : 0,
   },
   header: {
     flexDirection: "row",
@@ -725,31 +726,6 @@ const styles = StyleSheet.create({
   purchasedText: {
     fontSize: 11,
     color: "#999",
-  },
-  bottomNav: {
-    flexDirection: "row",
-    backgroundColor: "#FFF",
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    elevation: 10,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-  },
-  bottomNavItem: {
-    flex: 1,
-    alignItems: "center",
-    paddingVertical: 5,
-  },
-  bottomNavText: {
-    fontSize: 10,
-    color: "#999",
-    marginTop: 4,
-    fontWeight: "500",
-  },
-  activeBottomNavText: {
-    color: "#FF6B35",
   },
   fab: {
     position: "absolute",
